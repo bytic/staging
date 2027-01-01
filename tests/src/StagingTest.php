@@ -26,6 +26,15 @@ class StagingTest extends AbstractTest
         static::assertFalse($this->object->isInPublicStages('localhost'));
     }
 
+    public function testIsInTestingStages()
+    {
+        foreach (['local', 'test'] as $stage) {
+            static::assertTrue($this->object->isInTestingStages($stage));
+            static::assertFalse($this->object->isInPublicStages($stage));
+        }
+        static::assertFalse($this->object->isInTestingStages('production'));
+    }
+
     public function testNewStageProduction()
     {
         $stageName = 'production';

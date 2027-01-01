@@ -20,7 +20,7 @@ class Staging
 
     protected $publicStages = ['production', 'staging', 'demo'];
 
-    protected $testingStages = ['local'];
+    protected $testingStages = ['local', 'test'];
 
     /**
      * @return Stage
